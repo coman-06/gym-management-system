@@ -13,81 +13,7 @@ The database stores members, membership plans, subscriptions, payments, trainers
 
 ER diagram (the same in both parts):
 
-```mermaid
-erDiagram
-    Members ||--o{ Subscriptions : has
-    MembershipTypes ||--o{ Subscriptions : defines
-    Subscriptions ||--o{ Payments : "is paid by"
-    Members ||--o{ ClassBookings : makes
-    Classes ||--o{ ClassBookings : has
-    Trainers ||--o{ Classes : teaches
-    Trainers ||--o{ TrainerSpecializations : has
-    Specializations ||--o{ TrainerSpecializations : "belongs to"
-
-    Members {
-        int MemberID PK
-        varchar FirstName
-        varchar LastName
-        date DateOfBirth
-        varchar PhoneNr
-        varchar Email UK
-        timestamp JoinDate
-    }
-    MembershipTypes {
-        int MembershipTypeID PK
-        varchar TypeName UK
-        decimal MonthlyFee
-    }
-    Subscriptions {
-        int SubscriptionID PK
-        int MemberID FK
-        int MembershipTypeID FK
-        date StartDate
-        date EndDate
-        varchar Status
-    }
-    Payments {
-        int PaymentID PK
-        int SubscriptionID FK
-        decimal Amount
-        timestamp PaymentDate
-        varchar PaymentMethod
-    }
-    Trainers {
-        int TrainerID PK
-        varchar FirstName
-        varchar LastName
-        varchar PhoneNr
-        varchar Email UK
-    }
-    Specializations {
-        int SpecializationID PK
-        varchar SpecializationName UK
-        varchar Description
-    }
-    TrainerSpecializations {
-        int TrainerID PK, FK
-        int SpecializationID PK, FK
-    }
-    Classes {
-        int ClassID PK
-        varchar ClassName
-        int TrainerID FK
-        varchar RoomNumber
-        timestamp ScheduleTime
-    }
-    ClassBookings {
-        int BookingID PK
-        int MemberID FK
-        int ClassID FK
-        timestamp BookingDate
-    }
-    Equipment {
-        int EquipmentID PK
-        varchar EquipmentName
-        varchar Category
-    }
-```
+![ER diagram of the gym database](docs/er_diagram.png)
 
 A member can book a class only once: the pair (`MemberID`, `ClassID`) is unique in `ClassBookings`.
 
@@ -143,6 +69,7 @@ The Part I scripts run separately in SQL Server 2017 or newer, in this order: `0
 ├── 02_DML.sql                    Part I: sample data
 ├── 03_Functionality.sql          Part I: 10 queries
 ├── Database_Documentation.pdf    Part I: documentation
+├── docs/er_diagram.png           ER diagram
 └── Part2/Project part 2/         Part II: Python application
     ├── main.py                   console menu
     ├── db.py                     database connection
