@@ -1,0 +1,4 @@
+payment_method,payments,total_revenue,avg_payment,share_pct
+Bank Transfer,11,29300.0,2663.64,61.3
+Credit Card,18,16900.0,938.89,35.3
+Cash,11,1630.0,148.18,3.4

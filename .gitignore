@@ -1,0 +1,20 @@
+# Local settings with the database password (never upload)
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Word files: the course requirement documents are not mine to publish,
+# and the project documentation is included as a PDF
+*.docx
+~$*
+
+# Editors and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
